@@ -182,12 +182,12 @@ The location was not chosen arbitrarily. Since 0.2.1-alpha.3, DSH uses `engines.
 `docs/upgrade-guide/v0.2.1-alpha.3/plugin-engines-dsh/`).
 
 This plugin's 1.0.x line depends on `@deepseek-ai/dsh-error` and the `0.2.2-rc.3+` host contract. After moving into the monorepo,
-peers use `workspace:^` (resolved to the host range when published), and CI continuously validates the twelve lanes from
+peers use `workspace:^` (resolved to the host range when published), and the CI matrix includes twelve lanes from
 `0.2.2-rc.3` through `0.4.0-rc.1`. With `engines.dsh` aligned to the real lower bound, hosts still on earlier versions
 such as `0.2.2-rc.1` receive a clear refusal during installation checks instead of being admitted and rolled back later for missing peer packages.
 
-Under **default semver semantics**, this range **does not match** any prerelease-tagged version (such as `0.2.3-alpha.3`) — that is
-what the specification says: prereleases are admitted only by comparators with the same major.minor.patch tuple.
+Under **default semver semantics**, a prerelease must share a major.minor.patch tuple with a prerelease comparator
+and satisfy both bounds. For example, `0.4.0-rc.1` matches but `0.2.3-alpha.3` does not.
 
 DSH evaluates with `includePrerelease: true`, so prerelease hosts such as `0.2.2-rc.3+` and `0.2.3-alpha.3` **are actually in range**.
 If an external tool uses default semantics and concludes “incompatible”, that tool's semantics differ from DSH; the declaration here is not wrong.

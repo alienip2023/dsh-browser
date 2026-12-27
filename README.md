@@ -52,7 +52,7 @@ dsh plugin --profile web add dsh-builtin-browser
 
 | Capability | What it gives you |
 | --- | --- |
-| **Shared Sidebar Browsing** | Watch the agent click, scroll, and navigate the exact page in front of you — across DSH Desktop (`0.2.2-rc.3` through `0.4.0-alpha.1`), DSH Tauri `0.37.2`, and DSH Web. Tabs and action history stay scoped to each task. |
+| **Shared Sidebar Browsing** | Watch the agent click, scroll, and navigate the exact page in front of you — across DSH Desktop (`0.2.2-rc.3` through `0.4.0-rc.1`), DSH Tauri `0.37.2`, and DSH Web. Tabs and action history stay scoped to each task. |
 | **Rich Web References** | Highlight paragraphs, links, tables, or math formulas in the sidebar and drop them into chat via the floating bar. Sent quotes collapse into clean reference capsules with hover previews and one-click jump-back. |
 | **Zero-Config Autofill & Vault** | Encrypted local credential vault backed by your OS keychain, with built-in TOTP 2FA codes, weak/reused password audits, trash recovery, and non-sensitive form profiles. Plaintext secrets never enter prompts or tool outputs. |
 | **Clean 4-Tab Settings** | Unified health banner that stays quiet when everything is healthy, segmented permission presets, searchable password vault, and validated delivery rules. |
@@ -113,7 +113,7 @@ Example template for the official [Baidu Netdisk stdio MCP](https://github.com/b
 <details>
 <summary><strong>DSH Host Patch & Automatic Maintenance (Desktop / Tauri)</strong></summary>
 
-Supported Desktop builds (`0.2.2-rc.3` / `rc.5`, `0.2.3-alpha.3` / `alpha.4`, `0.3.0-alpha.1` / `rc.1` / `rc.2` / `rc.3` / `rc.4` / `rc.5`, `0.4.0-alpha.1`) and **DSH Tauri `0.37.2`** can apply or repair the bundled thin host patch from **Settings → Browser → Uninstall and reinstall**:
+Supported Desktop builds (`0.2.2-rc.3` / `rc.5`, `0.2.3-alpha.3` / `alpha.4`, `0.3.0-alpha.1` / `rc.1` / `rc.2` / `rc.3` / `rc.4` / `rc.5`, `0.4.0-alpha.1` / `rc.1`) and **DSH Tauri `0.37.2`** can apply or repair the bundled thin host patch from **Settings → Browser → Uninstall and reinstall**:
 
 - Preflight verifies Desktop identity, exact host file hashes, and restore backups; unrecognized builds or backup conflicts refuse safely without modifying files.
 - Maintenance runs from an independent worker outside the plugin directory, waits for a normal user-confirmed exit, restores original host files, applies the matching patch, and verifies live bridge health after restart.

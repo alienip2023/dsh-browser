@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import * as fs from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -77,6 +78,20 @@ test('0.4.0-rc.1 client resolves the Web CSS-module build prefixes from the targ
   assert.equal(patchText(substitute(fixture('client', 'before')), client), substitute(fixture('client', 'after')))
 })
 
+test('0.4.0-rc.1 macOS sidebar matches the measured pristine and patched bytes', () => {
+  // Only build-specific CSS prefixes differ from Windows. These hashes identify test data,
+  // not runtime allowlists: patchText must still resolve every anchor exactly once.
+  const text = fixture('client', 'before')
+    .replaceAll('acoR2W_', 'Dv5QdW_')
+    .replaceAll('p2k40q_', 'F6Huca_')
+    .replaceAll('RwosdG_', 'Eh-_ZW_')
+  const sha256 = value => createHash('sha256').update(value).digest('hex')
+  assert.equal(sha256(text), '253e5ddc1ca78008f16705b1e4969aeb2794e69ccbfc030a3e1bde5af48f0949')
+  const client = spec.targets.find(target => target.id === 'client')
+  assert.equal(sha256(patchText(text, client)), 'abcda22925542bc306e0cdc433f61fc1da509709fa985de4c42e7e9b82fdd603')
+  assert.throws(() => patchText(text + client.edits[0].before, client), /anchor must match exactly once/)
+})
+
 test('0.4.0-rc.1 is an exact-version boundary and every older supported spec is still selected', t => {
   const root = fs.mkdtempSync(join(tmpdir(), 'dsh-host-patch-rc1-boundary-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
@@ -88,6 +103,7 @@ test('0.4.0-rc.1 is an exact-version boundary and every older supported spec is 
   assert.equal(status('0.4.0-rc.1').status, 'anchors mismatch', 'rc.1 is recognized; only its missing bundle refuses')
   assert.equal(status('0.4.0-alpha.2').status, 'unsupported version', 'alpha.2 gained no spec in this change')
   assert.equal(status('0.4.0-alpha.3').status, 'unsupported version', 'alpha.3 gained no spec in this change')
+  assert.equal(status('0.4.0-rc.2').status, 'unsupported version', 'the next RC requires its own spec')
   assert.equal(status('0.4.0').status, 'unsupported version', 'stable 0.4.0 is not silently claimed')
   for (const version of ['0.2.2-rc.3', '0.2.2-rc.5', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-alpha.1']) {
     assert.equal(status(version).status, 'anchors mismatch', `${version} keeps its exact spec`)

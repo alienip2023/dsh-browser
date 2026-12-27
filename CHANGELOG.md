@@ -2,7 +2,13 @@
 
 本文件记录各轮功能开发与问题修复(由仓库外独立文档迁移,随仓库管理)。
 
-## Unreleased — DSH 0.4.0-alpha.1 compatibility
+## 1.3.2-fork.1 (unreleased) — DSH 0.4.0-rc.1 compatibility
+
+- Extend `engines.dsh` and published DSH peer ranges to `>=0.2.2-rc.3 <0.4.0-rc.2`. Add the rc.1 CI lane with Cordis `~4.3.0`, Schemastery `~3.21.0` and React 19. The only runtime dependency remains `katex@0.16.25`.
+- Add the exact `v040-rc1` Desktop patch. Windows and macOS share main and preload hashes. The sidebar's build-specific CSS prefixes differ, but all 15 client anchors match exactly once on both builds.
+- Verified syntax and byte-for-byte patch restoration on Windows fixtures and macOS bundle copies. Packaged installation and live activation are not yet verified.
+
+### Earlier DSH 0.4.0-alpha.1 compatibility work
 
 - Add the exact `dsh-host-patch/v040-alpha1.json` runtime spec and its `resources/app.asar` Desktop fixtures from the official Windows installer `deepseek-harness-0.4.0-alpha.1-win-x64.exe` (SHA-256 `22f5e2bba7cfb66138c731dcbe562c17058a3f6a91b8bfa5953fb06479e8d06d`). The Web sidebar client from `@deepseek-ai/dsh-client-ui-sidebar-right@0.4.0-alpha.1` shares the same anchors after normalizing its three CSS-module build prefixes.
 - Extend `engines.dsh` (and the published host peer range) to `>=0.2.2-rc.3 <0.4.0-alpha.2`, keep all ten previous lanes, and add the `0.4.0-alpha.1` CI lane with Cordis `~4.2.2-alpha.3` and Schemastery `~3.20.2-alpha.3`.
